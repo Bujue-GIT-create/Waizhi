@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F5F4EE">
+<title>外智</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="base"></div>
+
+<div id="app">
+  <header id="hero">
+    <div class="layer" id="layer0"></div>
+    <div class="layer" id="layer1"></div>
+    <div class="veil"></div>
+
+    <div class="status status-row1">
+      <button class="search-btn" id="searchBtn" aria-label="搜索">⌕ 搜</button>
+      <span id="pctText">0%</span>
+    </div>
+    <div class="status status-row2">
+      <span id="dateText">--.-- ---</span>
+    </div>
+
+    <button class="sort-btn" id="sortBtn" aria-label="拖动模式">拖动</button>
+    <button class="theme-dots" id="themeBtn" aria-label="换主题"></button>
+  </header>
+
+  <main id="panel">
+    <nav class="tabs" id="tabs"></nav>
+    <section class="list" id="list"></section>
+    <section class="quad" id="quad"></section>
+  </main>
+
+  <div class="composer" id="composer">
+    <div class="pill" id="pill">
+      <span class="cdot" id="cdot"></span>
+      <input id="input" type="text" placeholder="写一句…" maxlength="120" enterkeyhint="done" autocomplete="off">
+      <button class="send" id="send" aria-label="添加">↑</button>
+    </div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<section class="sheet" id="sheetTheme">
+  <h2>换一幅画</h2>
+  <div class="sub">只换上面那层，列表一条都不动。</div>
+  <div class="theme-grid" id="themeGrid"></div>
+  <div class="actions"><button class="btn-text" id="themeClose">收起</button></div>
+</section>
+
+<section class="sheet" id="sheetRemind">
+  <h2 id="remindTitle">定个提醒</h2>
+  <div class="sub" id="remindSub"></div>
+  <div class="chips" id="repeatRow">
+    <button class="chip" data-rep="once">选日期</button>
+    <button class="chip" data-rep="daily">每天</button>
+    <button class="chip" data-rep="weekly">每周</button>
+    <button class="chip" data-rep="monthly">每月</button>
+    <button class="chip" data-rep="yearly">每年</button>
+    <button class="chip" id="repDatePick"><span id="repDateText">选哪一天</span></button>
+    <input type="date" id="repDate" class="date-fallback">
+  </div>
+  <div class="chips" id="remindDays">
+    <button class="chip" data-day="0">今天</button>
+    <button class="chip" data-day="1">明天</button>
+    <button class="chip" data-day="2">后天</button>
+    <button class="chip" id="dayPick"><span id="dayPickText">选日期</span></button>
+    <input type="date" id="remindDate" class="date-fallback">
+  </div>
+  <div class="chips" id="remindChips">
+    <button class="chip" data-m="30">半小时后</button>
+    <button class="chip" data-m="60">一小时后</button>
+    <button class="chip" data-t="20">今晚八点</button>
+    <button class="chip" data-t="9">明早九点</button>
+  </div>
+  <div class="ruler-wrap">
+    <div class="ruler" id="hourRuler"></div>
+    <span class="colon">:</span>
+    <div class="ruler" id="minRuler"></div>
+  </div>
+  <div class="actions">
+    <button class="btn-text" id="remindCancel">取消</button>
+    <button class="btn-text" id="remindClear">不要提醒</button>
+    <button class="btn-text btn-accent" id="remindOk">定</button>
+  </div>
+</section>
+
+<section class="sheet" id="sheetCard">
+  <h2 id="cardTitle"></h2>
+  <button class="mrow" id="cardPin">置顶</button>
+  <button class="mrow" id="cardCopy">复制</button>
+  <button class="mrow" id="cardEdit">编辑</button>
+  <button class="mrow" id="cardQuadrant">标记轻重缓急</button>
+  <button class="mrow" id="cardRemind">设定提醒</button>
+  <button class="mrow" id="cardDelete">删除这条</button>
+  <div class="actions"><button class="btn-text" id="cardCancel">取消</button></div>
+</section>
+
+<section class="sheet" id="sheetEdit">
+  <h2>改一改</h2>
+  <div class="sub">改完点保存，原来那条不变位置</div>
+  <div class="edit-box">
+    <textarea id="editInput" rows="4" placeholder="写点什么…"></textarea>
+  </div>
+  <div class="actions">
+    <button class="btn-text" id="editCancel">取消</button>
+    <button class="btn-text btn-accent" id="editSave">保存</button>
+  </div>
+</section>
+
+<section class="sheet" id="sheetQuad">
+  <h2>这件事属于哪一类？</h2>
+  <div class="sub" id="quadSub"></div>
+  <div class="qpick">
+    <button class="qp p1" data-q="1">
+      <span class="l1"><i class="sq"></i>重要 · 紧急</span>
+      <span class="l2">马上去做，别拖</span>
+    </button>
+    <button class="qp p2" data-q="2">
+      <span class="l1"><i class="sq"></i>重要 · 不紧急</span>
+      <span class="l2">找时间，认真做</span>
+    </button>
+    <button class="qp p3" data-q="3">
+      <span class="l1"><i class="sq"></i>紧急 · 不重要</span>
+      <span class="l2">尽快处理，别占心思</span>
+    </button>
+    <button class="qp p4" data-q="4">
+      <span class="l1"><i class="sq"></i>不重要 · 不紧急</span>
+      <span class="l2">有空再说</span>
+    </button>
+  </div>
+  <div class="actions"><button class="btn-text" id="quadCancel">取消</button></div>
+</section>
+
+<section class="sheet" id="sheetClear">
+  <h2>清掉已完成的？</h2>
+  <div class="sub" id="clearSub"></div>
+  <div class="actions">
+    <button class="btn-text" id="clearCancel">再留留</button>
+    <button class="btn-text btn-accent" id="clearOk">清掉</button>
+  </div>
+</section>
+
+<section class="sheet" id="sheetSearch">
+  <h2>搜一下</h2>
+  <div class="sub">全局搜，打几个字就行</div>
+  <div class="search-box">
+    <input type="text" id="searchInput" placeholder="输入关键词…" autocomplete="off">
+  </div>
+  <div class="search-results" id="searchResults">
+    <div class="search-empty">还没输入关键词</div>
+  </div>
+  <div class="actions"><button class="btn-text" id="searchClose">收起</button></div>
+</section>
+
+<section class="sheet" id="sheetSettings">
+  <h2>设置</h2>
+  <div class="row"><span>通知</span><span class="v" id="stNotif">—</span></div>
+  <div class="row"><span>精准闹钟</span><span class="v" id="stExact">—</span></div>
+  <div class="row"><span>省电限制</span><span class="v" id="stBattery">—</span></div>
+  <div class="row"><span>自启动 / 后台弹出</span><span class="v">需在手机设置里允许</span></div>
+  <div class="row"><span>已完成的</span><button class="v linkish" id="stClear">清空</button></div>
+  <div class="row"><span>数据</span><span class="v">只存在这台手机上</span></div>
+  <div class="actions">
+    <button class="btn-text" id="stOpenNotif">开通知</button>
+    <button class="btn-text" id="stOpenExact">闹钟权限</button>
+    <button class="btn-text" id="stOpenBattery">省电设置</button>
+  </div>
+  <div class="actions">
+    <button class="btn-text" id="stTestAlarm">试一下提醒</button>
+    <button class="btn-text" id="settingsClose">收起</button>
+  </div>
+</section>
+
+<div class="toast" id="toast">
+  <span id="toastText"></span>
+  <button id="toastAction"></button>
+</div>
+
+<div class="alarm" id="alarm">
+  <div class="alarm-inner">
+    <div class="alarm-time" id="alarmTime">00:00</div>
+    <div class="alarm-cat" id="alarmCat"></div>
+    <div class="alarm-title" id="alarmTitle"></div>
+    <div class="alarm-actions">
+      <button class="btn-text" id="alarmLater">稍后十分钟</button>
+      <button class="btn-text btn-accent" id="alarmDone">完成了</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
