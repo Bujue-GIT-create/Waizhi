@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>外智 · 新功能方案预览</title>
+<style>
+:root{
+  --paper:#F5F4EE; --ink:#45403A; --ink2:#8A8279; --ink3:#B3ABA0;
+  --line:#E6DFD3; --accent:#A9553F; --green:#4F6A55;
+  --gold:#A9853F; --gray:#8A938E;
+  --dur:240ms; --ease:cubic-bezier(.4,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{background:var(--paper);color:var(--ink);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.7;}
+button{font-family:inherit;border:0;background:none;color:inherit;cursor:pointer;}
+
+.wrap{max-width:1060px;margin:0 auto;padding:28px 18px 80px;}
+h1{font-size:22px;font-weight:600;}
+.lead{font-size:13px;color:var(--ink2);margin-top:6px;max-width:640px;}
+.lead b{color:var(--accent);font-weight:600;}
+
+.mtabs{display:flex;gap:8px;margin:22px 0 18px;flex-wrap:wrap;}
+.mtab{padding:8px 16px;border-radius:12px;font-size:14px;color:var(--ink2);background:rgba(255,255,255,.6);box-shadow:0 2px 10px rgba(69,64,58,.05);transition:all var(--dur) var(--ease);}
+.mtab.on{background:var(--green);color:#F5F4EE;}
+
+.layout{display:grid;grid-template-columns:1fr 360px;gap:26px;align-items:start;}
+@media(max-width:860px){.layout{grid-template-columns:1fr;}}
+
+.opts{display:flex;flex-direction:column;gap:12px;}
+.opt{background:rgba(255,255,255,.72);border-radius:16px;padding:16px 18px;box-shadow:0 4px 18px rgba(69,64,58,.05);text-align:left;transition:all var(--dur) var(--ease);border:2px solid transparent;}
+.opt.on{border-color:var(--green);}
+.opt .t{font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px;}
+.opt .t .no{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:7px;background:rgba(79,106,85,.12);color:var(--green);font-size:12px;flex:0 0 22px;}
+.opt.on .t .no{background:var(--green);color:#fff;}
+.opt .d{font-size:13px;color:var(--ink2);margin-top:6px;}
+.opt .good{font-size:12px;color:var(--green);margin-top:4px;}
+.opt .bad{font-size:12px;color:var(--accent);margin-top:2px;}
+
+.notebox{margin-top:16px;background:rgba(79,106,85,.07);border-radius:14px;padding:14px 16px;font-size:13px;color:var(--ink2);}
+.notebox b{color:var(--ink);}
+
+/* ------- 手机框 ------- */
+.phone{position:sticky;top:20px;width:360px;margin:0 auto;background:#fff;border-radius:36px;padding:10px;box-shadow:0 16px 50px rgba(69,64,58,.14);}
+@media(max-width:860px){.phone{position:static;}}
+.screen{background:var(--paper);border-radius:28px;overflow:hidden;height:640px;display:flex;flex-direction:column;position:relative;}
+.hero{flex:0 0 128px;position:relative;background:linear-gradient(160deg,#DCE4DC 0%,#C9D6CE 40%,#B7C9C4 70%,#CBD8D2 100%);}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(245,244,238,0) 40%,rgba(245,244,238,.5) 75%,var(--paper) 100%);}
+.hero .date{position:absolute;left:16px;top:14px;font-size:11px;letter-spacing:.08em;color:#5C665E;background:rgba(255,255,255,.6);padding:2px 8px;border-radius:8px;z-index:1;}
+.hero .pct{position:absolute;right:16px;top:14px;font-size:11px;color:#5C665E;background:rgba(255,255,255,.6);padding:2px 8px;border-radius:8px;z-index:1;}
+.hero .cap{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-size:11px;color:rgba(69,64,58,.45);letter-spacing:.2em;z-index:1;}
+
+.tabs{flex:0 0 auto;display:flex;gap:4px;padding:2px 12px 10px;align-items:center;}
+.tab{display:flex;align-items:center;gap:5px;padding:4px 8px;border-radius:8px;font-size:13px;color:var(--ink2);}
+.tab .d{width:6px;height:6px;border-radius:50%;background:var(--green);opacity:.8;}
+.tab .n{font-size:11px;color:var(--ink3);}
+.tab.on{color:var(--green);background:rgba(255,255,255,.5);}
+.tab.right{margin-left:auto;}
+
+.list{flex:1;min-height:0;overflow-y:auto;padding:2px 12px 16px;scrollbar-width:none;}
+.list::-webkit-scrollbar{display:none;}
+
+/* --- 卡片基础 --- */
+.card{position:relative;display:flex;align-items:center;gap:10px;padding:0 14px;min-height:60px;margin-bottom:10px;background:rgba(255,255,255,.8);border-radius:16px;box-shadow:0 6px 24px rgba(69,64,58,.06);transition:min-height var(--dur) var(--ease),opacity var(--dur) var(--ease),transform var(--dur) var(--ease),background var(--dur) var(--ease);}
+.card .dot{flex:0 0 8px;width:8px;height:8px;border-radius:50%;background:var(--green);align-self:center;cursor:pointer;}
+.card .body{flex:1;min-width:0;padding:16px 0;}
+.card .txt{font-size:15px;line-height:1.55;color:var(--ink);word-break:break-all;transition:color var(--dur) var(--ease);}
+.card.done{opacity:.55;}
+.card.done .txt{color:var(--ink3);text-decoration:line-through;text-decoration-color:#7A6F63;}
+
+/* 方案A：单行 + 箭头按钮 */
+.vA .card .txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.vA .card.open .txt{white-space:normal;overflow:visible;}
+.expbtn{flex:0 0 auto;align-self:center;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;color:var(--ink3);font-size:11px;background:rgba(69,64,58,.05);transition:transform var(--dur) var(--ease),background var(--dur) var(--ease);}
+.card.open .expbtn{transform:rotate(180deg);background:rgba(79,106,85,.12);color:var(--green);}
+
+/* 方案B：默认两行 + 展开文字 */
+.vB .card .txt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.vB .card.open .txt{-webkit-line-clamp:unset;overflow:visible;}
+.morelink{display:inline-block;margin-top:4px;font-size:12px;color:var(--green);letter-spacing:.05em;padding:2px 0;}
+.card.open .morelink{color:var(--ink3);}
+
+/* 方案C：点整卡展开 */
+.vC .card .txt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.vC .card.open .txt{white-space:normal;}
+.vC .card{cursor:pointer;}
+
+/* ------- 象限徽记（模块2通用） ------- */
+.qtag{flex:0 0 auto;align-self:center;font-size:10px;letter-spacing:.05em;padding:2px 7px;border-radius:6px;line-height:1.5;white-space:nowrap;}
+.q1 .qtag{background:rgba(169,85,63,.12);color:var(--accent);}
+.q2 .qtag{background:rgba(79,106,85,.12);color:var(--green);}
+.q3 .qtag{background:rgba(169,133,63,.14);color:var(--gold);}
+.q4 .qtag{background:rgba(138,147,142,.14);color:var(--gray);}
+/* 色条方案 */
+.qbar .card:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:transparent;}
+.qbar .card.q1:before{background:var(--accent);}
+.qbar .card.q2:before{background:var(--green);}
+.qbar .card.q3:before{background:var(--gold);}
+.qbar .card.q4:before{background:var(--gray);}
+.qbar .card{padding-left:18px;}
+
+/* 分组标题 */
+.ghead{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);margin:14px 4px 8px;letter-spacing:.06em;}
+.ghead .sq{width:8px;height:8px;border-radius:3px;}
+.ghead .cnt{color:var(--ink3);font-size:11px;}
+.gq1 .sq{background:var(--accent);} .gq2 .sq{background:var(--green);}
+.gq3 .sq{background:var(--gold);} .gq4 .sq{background:var(--gray);}
+
+/* 四宫格 */
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:2px 12px 16px;overflow-y:auto;flex:1;scrollbar-width:none;}
+.quad::-webkit-scrollbar{display:none;}
+.qcell{background:rgba(255,255,255,.55);border-radius:16px;padding:10px;min-height:120px;box-shadow:0 4px 16px rgba(69,64,58,.04);}
+.qcell .qh{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink2);margin-bottom:8px;letter-spacing:.03em;}
+.qcell .qh .sq{width:7px;height:7px;border-radius:2px;}
+.qcell.c1 .qh .sq{background:var(--accent);} .qcell.c1 .qh{color:var(--accent);}
+.qcell.c2 .qh .sq{background:var(--green);} .qcell.c2 .qh{color:var(--green);}
+.qcell.c3 .qh .sq{background:var(--gold);} .qcell.c3 .qh{color:var(--gold);}
+.qcell.c4 .qh .sq{background:var(--gray);} .qcell.c4 .qh{color:var(--gray);}
+.mini{background:rgba(255,255,255,.85);border-radius:10px;padding:8px 10px;margin-bottom:6px;font-size:12px;line-height:1.5;box-shadow:0 2px 8px rgba(69,64,58,.05);cursor:pointer;word-break:break-all;}
+.mini.done{opacity:.5;text-decoration:line-through;}
+.mini .md{display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:5px;vertical-align:2px;}
+.qcell .emp{font-size:11px;color:var(--ink3);text-align:center;padding:14px 0;}
+
+/* ------- 象限设置弹层 ------- */
+.scrim{position:absolute;inset:0;background:rgba(69,64,58,.18);opacity:0;pointer-events:none;transition:opacity var(--dur) var(--ease);z-index:10;}
+.scrim.on{opacity:1;pointer-events:auto;}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--paper);border-radius:22px 22px 0 0;padding:18px 18px 22px;transform:translateY(105%);transition:transform var(--dur) var(--ease);z-index:11;box-shadow:0 -8px 30px rgba(69,64,58,.08);}
+.sheet.on{transform:translateY(0);}
+.sheet h3{font-size:14px;font-weight:500;}
+.sheet .sub{font-size:11px;color:var(--ink3);margin-top:2px;}
+.qpick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;}
+.qp{border-radius:14px;padding:12px 10px;font-size:13px;text-align:left;background:rgba(255,255,255,.8);box-shadow:0 2px 10px rgba(69,64,58,.05);transition:transform var(--dur) var(--ease);}
+.qp:active{transform:scale(.96);}
+.qp .l1{font-weight:600;display:flex;align-items:center;gap:6px;}
+.qp .l2{font-size:11px;color:var(--ink2);margin-top:2px;}
+.qp .sq{width:8px;height:8px;border-radius:3px;flex:0 0 8px;}
+.qp.p1 .sq{background:var(--accent);} .qp.p1 .l1{color:var(--accent);}
+.qp.p2 .sq{background:var(--green);} .qp.p2 .l1{color:var(--green);}
+.qp.p3 .sq{background:var(--gold);} .qp.p3 .l1{color:var(--gold);}
+.qp.p4 .sq{background:var(--gray);} .qp.p4 .l1{color:var(--gray);}
+.sheet .cancel{display:block;width:100%;text-align:center;margin-top:12px;padding:10px;font-size:13px;color:var(--ink2);}
+
+/* ------- 微交互演示 ------- */
+@keyframes cardIn{from{opacity:0;transform:translateY(14px) scale(.97);}to{opacity:1;transform:translateY(0) scale(1);}}
+.card.enter{animation:cardIn 300ms var(--ease) both;}
+@keyframes sweep{from{width:0;}to{width:100%;}}
+.txt.sweeping{position:relative;text-decoration:none!important;}
+.txt.sweeping:after{content:"";position:absolute;left:0;top:53%;height:1px;background:#7A6F63;animation:sweep 300ms var(--ease) both;}
+.toast{position:absolute;left:50%;bottom:18px;transform:translate(-50%,10px);background:rgba(255,255,255,.95);box-shadow:0 8px 30px rgba(69,64,58,.12);border-radius:14px;padding:9px 16px;font-size:13px;opacity:0;pointer-events:none;transition:all var(--dur) var(--ease);z-index:20;white-space:nowrap;}
+.toast.on{opacity:1;transform:translate(-50%,0);}
+.tryrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.try{padding:8px 14px;border-radius:12px;background:rgba(255,255,255,.85);box-shadow:0 2px 10px rgba(69,64,58,.06);font-size:13px;color:var(--green);}
+.try:active{transform:scale(.96);}
+.pcomposer{flex:0 0 auto;display:flex;gap:8px;padding:8px 12px 14px;background:linear-gradient(to bottom,rgba(245,244,238,0),var(--paper) 40%);}
+.pinput{flex:1;height:44px;border:0;outline:none;border-radius:22px;background:rgba(255,255,255,.9);box-shadow:0 4px 16px rgba(69,64,58,.06);padding:0 16px;font-size:14px;color:var(--ink);font-family:inherit;}
+.psend{flex:0 0 44px;height:44px;border-radius:50%;background:rgba(79,106,85,.12);color:var(--green);font-size:18px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>外智 · 新功能方案预览</h1>
+  <p class="lead">下面三个模块，每个模块点左边方案，<b>右边手机里就是真实效果</b>，可以直接点、可以玩。看完告诉我每个模块你选哪个（比如「展开选A，象限选B」），我就照你选的做进 App。</p>
+
+  <div class="mtabs">
+    <button class="mtab on" data-m="1">① 长文展开 / 收起</button>
+    <button class="mtab" data-m="2">② 重要 · 紧急 四象限</button>
+    <button class="mtab" data-m="3">③ 微交互效果</button>
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="opts" id="opts"></div>
+      <div class="notebox" id="notebox"></div>
+      <div class="tryrow" id="tryrow" style="display:none;"></div>
+    </div>
+
+    <div class="phone">
+      <div class="screen" id="screen">
+        <div class="hero">
+          <span class="date">11.21 SAT</span><span class="pct" id="pct">0%</span>
+          <div class="cap">外智</div>
+        </div>
+        <div id="phoneBody" style="flex:1;min-height:0;display:flex;flex-direction:column;"></div>
+        <div class="pcomposer" id="pcomposer" style="display:none;">
+          <input class="pinput" id="pinput" placeholder="写一句，回车添加…">
+          <button class="psend" id="psend">↑</button>
+        </div>
+        <div class="scrim" id="scrim"></div>
+        <div class="sheet" id="sheet">
+          <h3>这件事属于哪一类？</h3>
+          <div class="sub" id="sheetSub"></div>
+          <div class="qpick">
+            <button class="qp p1" data-q="1"><div class="l1"><span class="sq"></span>重要 · 紧急</div><div class="l2">马上去做，别拖</div></button>
+            <button class="qp p2" data-q="2"><div class="l1"><span class="sq"></span>重要 · 不紧急</div><div class="l2">找时间，认真做</div></button>
+            <button class="qp p3" data-q="3"><div class="l1"><span class="sq"></span>紧急 · 不重要</div><div class="l3 l2">尽快处理，或交给别人</div></button>
+            <button class="qp p4" data-q="4"><div class="l1"><span class="sq"></span>不重要 · 不紧急</div><div class="l2">有空再说</div></button>
+          </div>
+          <button class="cancel" id="sheetCancel">取消</button>
+        </div>
+        <div class="toast" id="toast"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= 数据 ================= */
+const LONG='网上对立和国家争议的小说（大家，这东西不能碰，碰了容易被请喝茶，先查清楚平台规则再决定要不要写，千万别头铁）';
+let items=[
+  {id:1,text:'做宣传视频',done:false,q:1},
+  {id:2,text:'46级阅读查证',done:false,q:2},
+  {id:3,text:LONG,done:false,q:4},
+  {id:4,text:'给妈妈回电话',done:false,q:3},
+];
+let nextId=5;
+let module_=1, planA='A', planQ='A';
+let openIds=new Set();
+let picking=null;
+
+const QN={1:'重要 · 紧急',2:'重要 · 不紧急',3:'紧急 · 不重要',4:'不重要 · 不紧急'};
+const QS={1:'马上去做',2:'找时间认真做',3:'尽快处理',4:'有空再说'};
+
+/* ================= 方案说明 ================= */
+const PLANS={
+1:[
+ {k:'A',t:'单行 + 小箭头展开',d:'保持现在简洁的单行样式。内容装不下时，卡片右侧出现一个小圆箭头「⌄」，点一下展开全文，再点一下收回去。',good:'优点：平时最干净，和现在的样子几乎一样。',bad:'缺点：长文不展开时只能看到开头一句。'},
+ {k:'B',t:'默认两行 + 「展开」文字',d:'每张卡片默认最多显示两行，超出两行的才出现绿色「展开」小字，点开展示全部，再点「收起」收回。',good:'优点：不展开也能多看一行内容，长文短文高度自然错落。',bad:'缺点：列表整体会比现在略高一点点。'},
+ {k:'C',t:'点卡片任意位置展开',d:'不加任何按钮，点一下卡片就展开/收起。点小圆点仍然是「完成」。',good:'优点：界面上零新增元素，最极简。',bad:'缺点：没有提示，新用户可能不知道能点；和原来的「点卡片=完成」习惯不同，需要适应。'},
+],
+2:[
+ {k:'A',t:'四宫格视图（推荐）',d:'顶部分类旁多一个「象限」页签，点进去是 2×2 四个格子：重要紧急（赭红）、重要不紧急（墨绿）、紧急不重要（旧金）、不重要不紧急（青灰）。每件事点一下就能归类。原来的「待办/待买/想法/待测试」列表原样保留。',good:'优点：一眼看全轻重缓急，最符合你说的「一目了然」。',bad:'缺点：多一个页签。'},
+ {k:'B',t:'列表分组排列',d:'不新增页面，就在现有列表里按象限自动分组排序：重要紧急的永远排在最上面，组与组之间有小标题。',good:'优点：不用切换，打开就是按优先级排好的。',bad:'缺点：列表变长，四个分类页签里都会各有一套分组。'},
+ {k:'C',t:'只在卡片上加徽记',d:'列表顺序不变，只在每张卡片上加一个小色条和小标签（如「重要·紧急」），靠颜色区分轻重。',good:'优点：改动最小，最简洁。',bad:'缺点：不能自动把要紧的事聚到前面，还是要自己扫一遍列表。'},
+],
+3:[
+ {k:'A',t:'完成时：划线扫过 + 卡片变淡',d:'点小圆点完成时，删除线从左到右「扫」过去（0.3秒），然后卡片慢慢变淡。比现在瞬间划线更有「搞定一件事」的手感。'},
+ {k:'B',t:'新增时：卡片轻轻落入',d:'新卡片从下方轻轻浮上来落进列表，带一点点缩放，不生硬。'},
+ {k:'C',t:'展开/收起：高度平滑过渡',d:'展开长文时卡片高度是「长」开的，不是突然撑开。'}
+]};
+const NOTES={
+1:'<b>模块①说明：</b>三个方案都只影响「长内容」的卡片，短内容卡片和现在完全一样。展开状态只在你这次打开 App 期间记住，关掉重开恢复收起，保持简洁。',
+2:'<b>模块②说明：</b>不管选哪个方案，「归类方式」都一样：在象限页签里点一件事（或长按卡片），弹出手机底部那个 2×2 选择板，点一下就归好类。新添加的事默认进「不重要不紧急」，也可以之后随时改。你现在就可以在右边手机里点任意一条试试。',
+3:'<b>模块③说明：</b>下面每个效果都可以点「试一下」在右边手机里看。这些动效全部 0.24~0.3 秒、缓入缓出、零弹跳，符合外智安静的气质。你可以全要，也可以只要其中几个。'
+};
+
+/* ================= 渲染 ================= */
+const optsEl=document.getElementById('opts');
+const phoneBody=document.getElementById('phoneBody');
+const toastEl=document.getElementById('toast');
+let toastTimer=null;
+
+function toast(msg){toastEl.textContent=msg;toastEl.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove('on'),1600);}
+
+function renderOpts(){
+  optsEl.innerHTML='';
+  PLANS[module_].forEach(p=>{
+    const on=(module_===1&&planA===p.k)||(module_===2&&planQ===p.k)||(module_===3);
+    const b=document.createElement('button');
+    b.className='opt'+(module_!==3&&((module_===1&&planA===p.k)||(module_===2&&planQ===p.k))?' on':'');
+    b.innerHTML=`<div class="t">${module_!==3?`<span class="no">${p.k}</span>`:''}${p.t}</div><div class="d">${p.d}</div>${p.good?`<div class="good">${p.good}</div>`:''}${p.bad?`<div class="bad">${p.bad}</div>`:''}`;
+    if(module_!==3)b.onclick=()=>{if(module_===1)planA=p.k;else planQ=p.k;renderAll();};
+    optsEl.appendChild(b);
+  });
+  document.getElementById('notebox').innerHTML=NOTES[module_];
+  const tr=document.getElementById('tryrow');
+  if(module_===3){
+    tr.style.display='flex';
+    tr.innerHTML='';
+    [['完成动画',tryDone],['新增动画',tryAdd],['展开过渡',tryExpand],['重置演示',resetDemo]].forEach(([t,f])=>{
+      const b=document.createElement('button');b.className='try';b.textContent='试一下：'+t;b.onclick=f;tr.appendChild(b);
+    });
+  }else tr.style.display='none';
+  document.querySelectorAll('.mtab').forEach(t=>t.classList.toggle('on',+t.dataset.m===module_));
+  document.getElementById('pcomposer').style.display=(module_===3||module_===1)?'flex':'none';
+}
+
+function renderPhone(){
+  phoneBody.innerHTML='';
+  if(module_===2&&planQ==='A'){renderQuad();return;}
+  const tabs=document.createElement('div');tabs.className='tabs';
+  tabs.innerHTML=`<button class="tab on"><span class="d"></span>待办 <span class="n">${items.length}</span></button>
+  <span class="tab">待买 <span class="n">0</span></span>
+  <span class="tab">想法 <span class="n">0</span></span>
+  ${module_===2?'<span class="tab right" style="color:var(--ink3)">象限</span>':''}`;
+  phoneBody.appendChild(tabs);
+  const list=document.createElement('div');list.className='list';
+  phoneBody.appendChild(list);
+
+  let ordered=[...items];
+  if(module_===2&&planQ==='B'){
+    [1,2,3,4].forEach(q=>{
+      const group=ordered.filter(i=>i.q===q);
+      if(!group.length)return;
+      const h=document.createElement('div');h.className='ghead gq'+q;
+      h.innerHTML=`<span class="sq"></span>${QN[q]}<span class="cnt">${group.length}</span>`;
+      list.appendChild(h);
+      group.forEach(i=>list.appendChild(makeCard(i)));
+    });
+  }else{
+    ordered.forEach(i=>list.appendChild(makeCard(i)));
+  }
+  updatePct();
+}
+
+function makeCard(it){
+  const c=document.createElement('div');
+  const expandMode=module_===2?'A':planA;
+  const isLong=it.text.length>(expandMode==='B'?36:18);
+  c.className=`card q${it.q}${it.done?' done':''}${openIds.has(it.id)?' open':''}`;
+  c.dataset.id=it.id;
+  const showQ=module_===2;
+  if(module_===2&&planQ==='C'){
+    const barColor={1:'var(--accent)',2:'var(--green)',3:'var(--gold)',4:'var(--gray)'}[it.q];
+    c.style.borderLeft=`3px solid ${barColor}`;
+    c.style.borderRadius='4px 16px 16px 4px';
+  }
+  c.innerHTML=`<span class="dot"></span>
+    <div class="body"><div class="txt">${it.text}</div>${expandMode==='B'&&isLong?`<button class="morelink">${openIds.has(it.id)?'收起 ↑':'展开 ⌄'}</button>`:''}</div>
+    ${showQ?`<span class="qtag">${QN[it.q]}</span>`:''}
+    ${expandMode==='A'&&isLong?'<button class="expbtn">⌄</button>':''}`;
+  // 截断样式按方案
+  const txt=c.querySelector('.txt');
+  if(!openIds.has(it.id)){
+    if(expandMode==='B'){txt.style.display='-webkit-box';txt.style.webkitLineClamp='2';txt.style.webkitBoxOrient='vertical';txt.style.overflow='hidden';}
+    else{txt.style.whiteSpace='nowrap';txt.style.overflow='hidden';txt.style.textOverflow='ellipsis';}
+  }
+  // 事件
+  c.querySelector('.dot').onclick=e=>{e.stopPropagation();toggleDone(it.id,c);};
+  if(module_===2){
+    c.querySelector('.body').onclick=()=>openPicker(it.id);
+    const eb=c.querySelector('.expbtn');
+    if(eb)eb.onclick=e=>{
+      e.stopPropagation();
+      if(openIds.has(it.id))openIds.delete(it.id);else openIds.add(it.id);
+      renderPhone();
+    };
+  }else{
+    const doToggle=()=>{
+      if(openIds.has(it.id))openIds.delete(it.id);else openIds.add(it.id);
+      renderPhone();
+    };
+    if(expandMode==='A'){const b=c.querySelector('.expbtn');if(b)b.onclick=e=>{e.stopPropagation();doToggle();};}
+    if(expandMode==='B'){const b=c.querySelector('.morelink');if(b)b.onclick=e=>{e.stopPropagation();doToggle();};}
+    if(expandMode==='C'){c.querySelector('.body').onclick=doToggle;}
+  }
+  return c;
+}
+
+function renderQuad(){
+  const tabs=document.createElement('div');tabs.className='tabs';
+  tabs.innerHTML=`<span class="tab"><span class="d"></span>待办 <span class="n">${items.length}</span></span>
+  <span class="tab">待买 <span class="n">0</span></span>
+  <span class="tab">想法 <span class="n">0</span></span>
+  <button class="tab on right">象限</button>`;
+  phoneBody.appendChild(tabs);
+  const quad=document.createElement('div');quad.className='quad';
+  [1,2,3,4].forEach(q=>{
+    const cell=document.createElement('div');cell.className='qcell c'+q;
+    const group=items.filter(i=>i.q===q);
+    cell.innerHTML=`<div class="qh"><span class="sq"></span>${QN[q]} · ${group.length}</div>`;
+    if(!group.length)cell.innerHTML+='<div class="emp">点任意一条可归类到这</div>';
+    group.forEach(it=>{
+      const m=document.createElement('div');m.className='mini'+(it.done?' done':'');
+      const short=it.text.length>40?it.text.slice(0,40)+'…':it.text;
+      m.innerHTML=`<span class="md" style="background:${{1:'var(--accent)',2:'var(--green)',3:'var(--gold)',4:'var(--gray)'}[q]}"></span>${short}`;
+      m.onclick=()=>openPicker(it.id);
+      cell.appendChild(m);
+    });
+    quad.appendChild(cell);
+  });
+  phoneBody.appendChild(quad);
+  updatePct();
+}
+
+function updatePct(){
+  const done=items.filter(i=>i.done).length;
+  document.getElementById('pct').textContent=items.length?Math.round(done/items.length*100)+'%':'0%';
+}
+
+/* ================= 交互 ================= */
+function toggleDone(id,cardEl){
+  const it=items.find(i=>i.id===id);if(!it)return;
+  it.done=!it.done;
+  if(it.done&&module_===3){
+    const txt=cardEl.querySelector('.txt');
+    txt.classList.add('sweeping');
+    setTimeout(()=>{renderPhone();},380);
+  }else renderPhone();
+  if(it.done)toast('完成了：'+it.text.slice(0,12)+(it.text.length>12?'…':''));
+}
+
+function openPicker(id){
+  picking=id;
+  const it=items.find(i=>i.id===id);
+  document.getElementById('sheetSub').textContent=it.text.slice(0,30)+(it.text.length>30?'…':'');
+  document.getElementById('scrim').classList.add('on');
+  document.getElementById('sheet').classList.add('on');
+}
+function closePicker(){picking=null;document.getElementById('scrim').classList.remove('on');document.getElementById('sheet').classList.remove('on');}
+document.getElementById('scrim').onclick=closePicker;
+document.getElementById('sheetCancel').onclick=closePicker;
+document.querySelectorAll('.qp').forEach(b=>b.onclick=()=>{
+  const it=items.find(i=>i.id===picking);if(it){it.q=+b.dataset.q;toast('已归入「'+QN[it.q]+'」');}
+  closePicker();renderPhone();
+});
+
+/* 微交互演示 */
+function tryDone(){
+  const it=items.find(i=>!i.done);
+  if(!it){toast('都完成了，点「重置演示」再来');return;}
+  const el=[...document.querySelectorAll('.card')].find(c=>+c.dataset.id===it.id);
+  if(el)toggleDone(it.id,el);else{it.done=true;renderPhone();}
+}
+function tryAdd(){
+  const samples=['新买的台灯到了记得取','把四象限的想法记进外智','周五前交技术部竞选材料'];
+  const it={id:nextId++,text:samples[Math.floor(Math.random()*samples.length)],done:false,q:2};
+  items.push(it);renderPhone();
+  const el=[...document.querySelectorAll('.card')].find(c=>+c.dataset.id===it.id);
+  if(el)el.classList.add('enter');
+  toast('新卡片落入列表');
+}
+function tryExpand(){
+  openIds.has(3)?openIds.delete(3):openIds.add(3);
+  renderPhone();
+  toast(openIds.has(3)?'已展开长文':'已收起');
+}
+function resetDemo(){
+  items=[
+    {id:1,text:'做宣传视频',done:false,q:1},
+    {id:2,text:'46级阅读查证',done:false,q:2},
+    {id:3,text:LONG,done:false,q:4},
+    {id:4,text:'给妈妈回电话',done:false,q:3},
+  ];openIds.clear();renderPhone();toast('已重置');
+}
+
+document.getElementById('psend').onclick=addFromInput;
+document.getElementById('pinput').addEventListener('keydown',e=>{if(e.key==='Enter')addFromInput();});
+function addFromInput(){
+  const inp=document.getElementById('pinput');
+  const v=inp.value.trim();if(!v)return;
+  const it={id:nextId++,text:v,done:false,q:4};
+  items.push(it);inp.value='';renderPhone();
+  const el=[...document.querySelectorAll('.card')].find(c=>+c.dataset.id===it.id);
+  if(el)el.classList.add('enter');
+}
+
+document.querySelectorAll('.mtab').forEach(t=>t.onclick=()=>{module_=+t.dataset.m;renderAll();});
+
+function renderAll(){renderOpts();renderPhone();}
+renderAll();
+</script>
+</body>
+</html>
